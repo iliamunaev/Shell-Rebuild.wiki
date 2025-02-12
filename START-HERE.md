@@ -25,7 +25,16 @@ git commit -m "Add: command parser functionality" # for instance
 ```bash
 git push origin new-branch-name
 ```
-### 6. Create a Pull Request !!!! THOSE INSTRACTIONS NOT TESTED YET
+### 6. Keep Your Local Branch Updated
+```bash
+git checkout main
+git pull origin main
+git checkout new-branch-name
+git merge main
+```
+
+!!! INSTRACTIONS BELOW NOT TESTED YET
+### 7. Create a Pull Request 
 
 - Go to the GitHub repository: [Shell-Rebuild](https://github.com/iliamunaev/Shell-Rebuild)
 - Click on "Compare & pull request" for the newly pushed branch.
@@ -33,10 +42,3 @@ git push origin new-branch-name
 - Click "Create pull request".
 - Wait for a review and merge approval.
 
-### 7. Keep Your Local Branch Updated
-```bash
-git checkout main
-git pull origin main
-git checkout new-branch-name
-git merge main
-```
