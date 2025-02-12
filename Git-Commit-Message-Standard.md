@@ -1,5 +1,3 @@
-## Git Commit Message Standard
-
 First Word | Meaning
 -- | --
 Add: | Create a capability e.g. feature, test, dependency.
