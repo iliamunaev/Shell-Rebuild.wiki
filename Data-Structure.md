@@ -52,14 +52,14 @@ __next:__		points to the next command in a pipeline.
 
 ## struct s_command
 ```c
-typedef struct s_command
+typedef struct s_cmd
 {
 	char				**argv;
 	char				*binary;
 	t_redir				*in_redir;
 	t_redir				*out_redir;
-	struct s_command	*next;
-}	t_command;
+	struct s_cmd	*next;
+}	t_cmd;
 ```
 ## Examples
 
