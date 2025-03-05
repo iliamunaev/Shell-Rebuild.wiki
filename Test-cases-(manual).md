@@ -1,4 +1,5 @@
 ## echo
+
 ```bash
 echo Hello, World!
 echo -n No Newline
@@ -15,25 +16,54 @@ echo "Hello, World!" | grep "world"
 echo "Hello, World!" | tr '[:lower:]' '[:upper:]'
 echo -n "No Newline" | cat -e
 ```
+---
 ## cd
+- #### ENOENT No such file or directory 
 ```bash
-cd
-pwd
-cd /tmp
-pwd
-cd ..
-pwd
-mkdir -p testdir && cd testdir && pwd && cd .. && rmdir testdir && pwd
-cd /doesnotexist
-echo $?
-cd ~
-pwd
-cd -
-pwd
-cd /tmp | pwd
-pwd | cd ..
-cd .. | pwd
+cd nonexist/
 ```
+```bash
+#output
+bash: cd: nonexist/: No such file or directory
+```
+- #### EACCES Permission denied
+```bash
+mkdir test && chmod 000 test/
+cd test/
+```
+```bash
+#output
+bash: cd: test/: Permission denied
+```
+- #### ENOTDIR Not a directory
+```bash
+touch test.txt
+cd test.txt 
+```
+```bash
+#output
+bash: cd: test.txt: Not a directory
+```
+- #### ENAMETOOLONG Filename too long
+```bash
+LONG_PATH=$(printf 'a%.0s' {1..5000})  # Create a long path
+cd "/tmp/$LONG_PATH"
+```
+```bash
+#output
+bash: /tmp/aaaa... aaaa: File name too long
+```
+- #### ELOOP Too many levels of symbolic links
+```bash
+ln -s loop_dir loop_dir  # Create a symlink pointing to itself
+cd loop_dir
+```
+```bash
+#output
+bash: cd: loop_dir: Too many levels of symbolic links
+```
+---
+
 ## pwd
 ```bash
 pwd
