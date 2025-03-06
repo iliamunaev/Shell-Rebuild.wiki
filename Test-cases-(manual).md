@@ -65,59 +65,78 @@ bash: cd: loop_dir: Too many levels of symbolic links
 ---
 
 ## export
+- #### Case 1
 ```bash
 export TEMP="
 > d"
 ```
-#output
+
 ```bash
+#output
 export | grep TEMP
 declare -x TEMP="
 ```
+- #### Case 2
 ```bash
 export TEMP
 ```
-#output 1
 ```bash
+#output 1
 export | grep TEMP
 declare -x TEMP
 ```
-#output 2
+
 ```bash
+#output 2
 echo "$TEMP"
 
 ```
+- #### Case 3
 ```bash
 export TEMP=
 ```
-#output
+
 ```bash
+#output
 export | grep TEMP
 declare -x TEMP=""
 ```
-``bash
+- #### Case 4
+```bash
 export TEMP=42 abc
 ```
 
 ```bash
+#output
 export | grep TEMP
 declare -x TEMP="42"
 ```
 
+- #### Case 4
 ```bash
 export +TEMP=42
-bash: export: `+TEMP=42': not a valid identifier
 ```
 ```bash
+#output
+bash: export: `+TEMP=42': not a valid identifier
+```
+- #### Case 5
+```bash
 export 88TEMP=42
+```
+```bash
+#output
 bash: export: `88TEMP=42': not a valid identifier
 ```
+- #### Case 6
 ```bash
 export T EMP=42
 ```
 ```bash
-#output
 export | grep T
+```
+```bash
+#output
 ...
 declare -x T
 ...
