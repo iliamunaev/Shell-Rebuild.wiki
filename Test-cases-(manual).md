@@ -64,18 +64,12 @@ bash: cd: loop_dir: Too many levels of symbolic links
 ```
 ---
 
-## pwd
-```bash
-pwd
-pwd -L
-pwd -P
-pwd --help
-pwd | cat
-pwd | tr '/' '-'
-pwd | wc -c
-
-```
 ## export
+```bash
+export TEMP="
+
+
+
 ```bash
 export MYVAR="Hello"
 echo $MYVAR
@@ -95,6 +89,18 @@ export MYVAR="New Value" | echo $MYVAR
 export | grep PATH
 export A="one" B="two" | env | grep "A\|B"
 ```
+## pwd
+```bash
+pwd
+pwd -L
+pwd -P
+pwd --help
+pwd | cat
+pwd | tr '/' '-'
+pwd | wc -c
+
+```
+
 ## unset
 ```bash
 unset MYVAR
