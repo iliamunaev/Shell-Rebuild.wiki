@@ -87,7 +87,41 @@ declare -x TEMP
 echo "$TEMP"
 
 ```
+```bash
 export TEMP=
+```
+#output
+```bash
+export | grep TEMP
+declare -x TEMP=""
+```
+``bash
+export TEMP=42 abc
+```
+
+```bash
+export | grep TEMP
+declare -x TEMP="42"
+```
+
+```bash
+export +TEMP=42
+bash: export: `+TEMP=42': not a valid identifier
+```
+```bash
+export 88TEMP=42
+bash: export: `88TEMP=42': not a valid identifier
+```
+```bash
+export T EMP=42
+```
+```bash
+#output
+export | grep T
+...
+declare -x T
+...
+```
 
 
 
