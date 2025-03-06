@@ -67,6 +67,27 @@ bash: cd: loop_dir: Too many levels of symbolic links
 ## export
 ```bash
 export TEMP="
+> d"
+```
+#output
+```bash
+export | grep TEMP
+declare -x TEMP="
+```
+```bash
+export TEMP
+```
+#output 1
+```bash
+export | grep TEMP
+declare -x TEMP
+```
+#output 2
+```bash
+echo "$TEMP"
+
+```
+export TEMP=
 
 
 
